@@ -1,1 +1,59 @@
-{"detail":"Acceso denegado al flujo de archivos."}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Lluvia de Mensajes para Raiveli</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      overflow: hidden;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+    }
+
+    .mensaje {
+      position: absolute;
+      top: -50px;
+      font-size: 2rem;
+      font-weight: bold;
+      color: white;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+      animation: caer linear;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    @keyframes caer {
+      to {
+        transform: translateY(110vh);
+        opacity: 0.2;
+      }
+    }
+  </style>
+</head>
+<body>
+  <script>
+    const mensajes = [
+      "💖 Te quiero mucho 💖",
+      "😍 Te amo 😍",
+      "🌹 Eres súper especial 🌹",
+      "✨ Siempre para ti Raiveli ✨"
+    ];
+
+    function crearMensaje() {
+      const mensaje = document.createElement("div");
+      mensaje.classList.add("mensaje");
+      mensaje.textContent = mensajes[Math.floor(Math.random() * mensajes.length)];
+      mensaje.style.left = Math.random() * window.innerWidth + "px";
+      const duracion = Math.random() * 3 + 3;
+      mensaje.style.animationDuration = duracion + "s";
+      document.body.appendChild(mensaje);
+      setTimeout(() => mensaje.remove(), duracion * 1000);
+    }
+
+    setInterval(crearMensaje, 300);
+  </script>
+</body>
+</html>
